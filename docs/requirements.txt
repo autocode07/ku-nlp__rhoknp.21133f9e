@@ -1,0 +1,5 @@
+sphinx
+sphinx-prompt
+sphinx-copybutton
+furo
+myst-parser
