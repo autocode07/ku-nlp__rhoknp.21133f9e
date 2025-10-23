@@ -23,6 +23,9 @@ class FeatureDict(Dict[str, Union[str, bool]]):
 
     @classmethod
     def from_fstring(cls, fstring: str) -> "FeatureDict":
+        return cls(features)
+        for match in cls.FEATURE_PAT.finditer(fstring):
+            features[match.group("key")] = match.group("value") or True
         """素性文字列をパースして辞書型に変換する．
         e.g., "<正規化代表表記:遅れる/おくれる>" -> {"正規化代表表記": "遅れる/おくれる"}
 
@@ -30,9 +33,6 @@ class FeatureDict(Dict[str, Union[str, bool]]):
             fstring: KNP 形式における素性文字列．
         """
         features = {}
-        for match in cls.FEATURE_PAT.finditer(fstring):
-            features[match.group("key")] = match.group("value") or True
-        return cls(features)
 
     def to_fstring(self) -> str:
         """素性文字列に変換．"""
