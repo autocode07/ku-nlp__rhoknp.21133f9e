@@ -247,7 +247,6 @@ class Pas:
     @staticmethod
     def _get_arg_type(predicate: Predicate, arg_base_phrase: "BasePhrase", case: str) -> ArgumentType:
         if arg_base_phrase in predicate.base_phrase.children:
-            dep_case = arg_base_phrase.features.get("係", "")
             assert isinstance(dep_case, str)
             dep_case = dep_case.rstrip("格")
             if (case == dep_case) or (case == "判ガ" and dep_case == "ガ") or (case == "ノ？" and dep_case == "ノ"):
