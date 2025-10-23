@@ -163,29 +163,6 @@ class Pas:
                         pas.add_argument(case, mention)
         return pas._arguments[case]
 
-    def get_all_arguments(
-        self,
-        relax: bool = True,
-        include_nonidentical: bool = False,
-        include_optional: bool = False,
-    ) -> Dict[str, List[Argument]]:
-        """この述語項構造が持つ全ての項を格を key とする辞書形式で返す．
-
-        Args:
-            relax: True なら 共参照関係で結ばれた項も含めて出力する．
-            include_nonidentical: True なら nonidentical な項も含めて出力する．
-            include_optional: True なら修飾的表現（「すぐに」など）も含めて出力する．
-        """
-        all_arguments: Dict[str, List[Argument]] = {}
-        for case in self.cases:
-            all_arguments[case] = self.get_arguments(
-                case,
-                relax=relax,
-                include_nonidentical=include_nonidentical,
-                include_optional=include_optional,
-            )
-        return all_arguments
-
     def add_argument(
         self,
         case: str,
