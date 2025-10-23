@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class Clause(Unit):
+class Clause():
     """節クラス．"""
 
     count = 0
