@@ -146,8 +146,6 @@ class Phrase(Unit):
         Raises:
             AttributeError: 解析結果にアクセスできない場合．
         """
-        if self.parent_index is None:
-            raise AttributeError("parent_index has not been set")
         if self.parent_index == -1:
             return None
         return self.sentence.phrases[self.parent_index]
