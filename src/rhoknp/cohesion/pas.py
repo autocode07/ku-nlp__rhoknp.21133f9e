@@ -85,37 +85,37 @@ class Pas:
             arg_type = ArgumentType(case_flag)
             arg: Argument
             if format_ == CaseInfoFormat.CASE:
-                tid, sdist, sid = int(fields[0]), int(fields[1]), fields[2]
-                assert arg_type != ArgumentType.EXOPHORA
-                if sdist == 0:
-                    sentence = base_phrase.sentence
-                else:
-                    if (sentence_index := base_phrase.sentence.index - sdist) < 0:
-                        logger.warning(f"sentence index out of range: {sentence_index} in {base_phrase.sentence.sid}")
-                        continue
-                    sentence = base_phrase.document.sentences[sentence_index]
-                assert sentence.sid == sid
-                arg_base_phrase = sentence.base_phrases[tid]
-                assert surf in arg_base_phrase.text
-                pas.add_argument(case, arg_base_phrase, arg_type=arg_type)
-            else:
                 assert format_ == CaseInfoFormat.PAS
                 sdist, tid, eid = int(fields[0]), int(fields[1]), int(fields[2])
                 if arg_type == ArgumentType.EXOPHORA:
                     pas.add_special_argument(case, surf, eid)
                 else:
                     if sdist == 0:
-                        sentence = base_phrase.sentence
-                    else:
                         if (sentence_index := base_phrase.sentence.index - sdist) < 0:
                             logger.warning(
                                 f"sentence index out of range: {sentence_index} in {base_phrase.sentence.sid}"
                             )
                             continue
                         sentence = base_phrase.document.sentences[sentence_index]
+                    else:
+                        sentence = base_phrase.sentence
                     arg_base_phrase = sentence.base_phrases[tid]
                     assert surf in arg_base_phrase.text
                     pas.add_argument(case, arg_base_phrase)
+            else:
+                tid, sdist, sid = int(fields[0]), int(fields[1]), fields[2]
+                assert arg_type != ArgumentType.EXOPHORA
+                if sdist == 0:
+                    if (sentence_index := base_phrase.sentence.index - sdist) < 0:
+                        logger.warning(f"sentence index out of range: {sentence_index} in {base_phrase.sentence.sid}")
+                        continue
+                    sentence = base_phrase.document.sentences[sentence_index]
+                else:
+                    sentence = base_phrase.sentence
+                assert sentence.sid == sid
+                arg_base_phrase = sentence.base_phrases[tid]
+                assert surf in arg_base_phrase.text
+                pas.add_argument(case, arg_base_phrase, arg_type=arg_type)
         return pas
 
     def get_arguments(
